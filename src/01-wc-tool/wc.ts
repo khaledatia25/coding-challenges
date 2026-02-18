@@ -2,6 +2,7 @@ import {byteCount} from './byte-count';
 import {ReadStream} from 'fs';
 import {lineCount} from './line-count';
 import {wordCount} from './word-count';
+import {charLength} from './char-length';
 
 export async function wc(
   argv: string[],
@@ -11,12 +12,21 @@ export async function wc(
   const path = argv[3];
   switch (flag) {
     case '-c':
-      return String(byteCount(path));
+      return String(byteCount(path)) + ' ' + path;
     case '-l':
-      return String(lineCount(path));
+      return String(lineCount(path)) + ' ' + path;
     case '-w':
-      return String(wordCount(path));
+      return String(wordCount(path)) + ' ' + path;
+    case '-m':
+      return String(charLength(path)) + ' ' + path;
     default:
-      return 'This flag is not supported';
+      const p = path ? path : flag;
+      return [
+        String(lineCount(p)),
+        String(wordCount(p)),
+        String(charLength(p)),
+        String(byteCount(p)),
+        p,
+      ].join(' ');
   }
 }
