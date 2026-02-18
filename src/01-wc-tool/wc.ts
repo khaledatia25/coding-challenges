@@ -1,5 +1,6 @@
 import {byteCount} from './byte-count';
 import {ReadStream} from 'fs';
+import {lineCount} from './line-count';
 
 export async function wc(
   argv: string[],
@@ -10,6 +11,8 @@ export async function wc(
   switch (flag) {
     case '-c':
       return String(byteCount(path));
+    case '-l':
+      return String(lineCount(path));
     default:
       return 'This flag is not supported';
   }
