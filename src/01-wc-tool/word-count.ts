@@ -1,7 +1,10 @@
 import {readFileSync} from 'fs';
 
-export function wordCount(path: string) {
+export function wordCount(path: string): number {
   const content = readFileSync(path, 'utf-8');
-  if (content.length === 0) return 0;
-  return content.trim().split(/\s+/).length;
+  return wordCountFromContent(content);
+}
+
+export function wordCountFromContent(content: string): number {
+  return (content.match(/\S+/g) || []).length;
 }
